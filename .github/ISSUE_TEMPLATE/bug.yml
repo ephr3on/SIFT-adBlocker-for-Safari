@@ -1,0 +1,29 @@
+name: Bug in the app or the build
+description: The app, the extensions or the build scripts don't work as expected
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Steps to reproduce, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of scripts/doctor.sh (Mac)
+      description: Quit Safari first. The output shows paths with ~ instead of your user name.
+      render: text
+  - type: textarea
+    id: log
+    attributes:
+      label: Error messages or build log
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Device, OS, Safari and Xcode version
+      placeholder: MacBook, macOS 27.2, Safari 27.2, Xcode 27.1
+    validations:
+      required: true

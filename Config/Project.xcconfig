@@ -1,0 +1,10 @@
+// Generated from project.conf by scripts/generate-xcodeproj.py. Do not edit.
+APP_NAME = Sift
+APP_SLUG = Sift
+MARKETING_VERSION = 2.2.0
+CURRENT_PROJECT_VERSION = 220
+BUNDLE_PREFIX = io.github.sift
+DEVELOPMENT_TEAM =
+
+// Your own signing team and bundle ID prefix (from local.conf; not committed).
+#include? "Local.xcconfig"

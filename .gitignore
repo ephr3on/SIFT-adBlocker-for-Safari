@@ -1,0 +1,23 @@
+# Compiled rules: built from the filter lists by ./update-lists.sh (first ./build.sh does it).
+Blockers/*/blockerList.json
+WebExtension/Resources/generated/
+App/stats.json
+
+# Your machine's settings (signing team, bundle ID prefix)
+local.conf
+Config/Local.xcconfig
+.signing-team
+
+# Build output and caches
+.cache/
+build/
+build-ios/
+converter/target/
+xcuserdata/
+*.xcuserstate
+DerivedData/
+
+# Clutter
+.DS_Store
+*-report.txt
+_to_delete/

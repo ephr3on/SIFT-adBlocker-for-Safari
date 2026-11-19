@@ -1,0 +1,10 @@
+! Your own filters (uBlock Origin / AdBlock Plus syntax). They go into the "Custom" blocker.
+! Examples:
+!   ||annoying-site.example^
+!   example.com##.newsletter-popup
+!   example.com##+js(set-constant, adsAllowed, true)
+! Then run ./update-lists.sh && ./build.sh
+
+! adblock.turtlecute.org test: its fake ad scripts aren't in any real list
+/pagead.js$domain=adblock.turtlecute.org
+/widget/ads.

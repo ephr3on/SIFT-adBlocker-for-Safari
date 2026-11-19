@@ -1,0 +1,22 @@
+! Title: Extra trackers (on by default)
+! Whole tracking-only servers that the big lists only block by exact path. Blocked only when
+! another site loads them ($third-party), so the services' own websites keep working.
+! PostHog product analytics (event ingestion)
+||i.posthog.com^$third-party
+||eu.posthog.com^$third-party
+||us.posthog.com^$third-party
+! JW Player analytics (not the player itself)
+||jwpltx.com^$third-party
+! Klaviyo marketing tracking and pop-up forms
+||a.klaviyo.com^$third-party
+||static.klaviyo.com^$third-party
+! LinkedIn Insight tag
+||snap.licdn.com^$third-party
+! Twitter / X conversion pixel
+||analytics.twitter.com^$third-party
+! OneSignal web-push prompts
+||cdn.onesignal.com^$third-party
+||api.onesignal.com^$third-party
+! Device-maker telemetry
+||xp.apple.com^$third-party
+||ngfts.lge.com^$third-party

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+    <img src="icons/icon-48.png" alt="" width="28" height="28">
+    <div>
+        <h1 id="appName">Sift</h1>
+        <p id="site" class="muted">—</p>
+    </div>
+</header>
+
+<label class="toggle" id="toggleRow">
+    <span>
+        <strong id="toggleTitle">Blocking on this site</strong>
+        <small class="muted">Content blockers, scriptlets, filters &amp; your rules</small>
+    </span>
+    <input type="checkbox" id="toggle" role="switch">
+</label>
+
+<section class="fix" id="fix">
+    <strong>Anti-adblock wall or annoying box?</strong>
+    <div class="buttons">
+        <button id="pick" class="primary">Pick element to remove</button>
+        <button id="unlock">Unlock page now</button>
+    </div>
+    <p id="fixMsg" class="muted small" hidden></p>
+    <label class="toggle inner" id="autoRow">
+        <span>
+            <strong>Always remove walls on this site</strong>
+            <small class="muted">Removes ad-blocker warnings on every visit</small>
+        </span>
+        <input type="checkbox" id="auto" role="switch">
+    </label>
+    <ul id="myRules"></ul>
+</section>
+
+<div id="perm" class="warn" hidden>
+    Advanced filtering needs access to all websites:
+    Safari → Settings → Extensions → <b class="extName">Sift – Advanced</b> → Edit Websites… → set
+    “Other Websites” to <b>Allow</b>.
+</div>
+
+<section class="stats">
+    <div><b id="rules">–</b><span>network &amp; hiding rules</span></div>
+    <div><b id="scriptlets">–</b><span>scriptlet sites</span></div>
+    <div><b id="cosmetic">–</b><span>advanced filters</span></div>
+</section>
+
+<p class="muted small">
+    Switching blocking off for a site pauses everything there, including Safari's content
+    blockers. <a href="#" id="copy">Copy all my rules</a>
+</p>
+<p id="status" class="muted small"></p>
+<script src="popup.js"></script>
+</body>
+</html>

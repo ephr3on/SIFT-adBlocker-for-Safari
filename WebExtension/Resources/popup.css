@@ -1,0 +1,52 @@
+:root {
+    --fg: #1d1d1f; --muted: #6e6e73; --card: #f2f2f7; --accent: #0a84ff; --warn-bg: #fff4e5; --warn-fg: #8a4b00;
+}
+@media (prefers-color-scheme: dark) {
+    :root { --fg: #f5f5f7; --muted: #a1a1a6; --card: #2c2c2e; --warn-bg: #3a2a12; --warn-fg: #ffcf8a; }
+}
+* { box-sizing: border-box; }
+body {
+    width: 300px; margin: 0; padding: 14px; color: var(--fg);
+    font: 13px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+}
+header { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+h1 { font-size: 15px; margin: 0; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 11px; line-height: 1.4; margin-top: 10px; }
+#site { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 230px; }
+.toggle {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    background: var(--card); border-radius: 10px; padding: 10px 12px; cursor: pointer;
+}
+.toggle span { display: flex; flex-direction: column; gap: 2px; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+.toggle.disabled { opacity: .5; pointer-events: none; }
+.warn { background: var(--warn-bg); color: var(--warn-fg); border-radius: 8px; padding: 8px 10px; margin-top: 10px; font-size: 12px; line-height: 1.4; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+.stats div { background: var(--card); border-radius: 8px; padding: 8px 6px; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+.stats b { font-size: 14px; font-variant-numeric: tabular-nums; }
+.stats span { font-size: 10px; color: var(--muted); line-height: 1.2; }
+.fix { margin-top: 10px; background: var(--card); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.fix .buttons { display: flex; gap: 6px; }
+.fix button { flex: 1; font: inherit; font-size: 12px; border: 0; border-radius: 7px; padding: 7px 6px; cursor: pointer;
+    background: rgba(127,127,127,.18); color: var(--fg); }
+.fix button.primary { background: var(--accent); color: #fff; }
+.fix button:disabled { opacity: .45; cursor: default; }
+.toggle.inner { background: transparent; padding: 2px 0; }
+#fixMsg { margin-top: 0; }
+#myRules { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+#myRules:empty { display: none; }
+#myRules li { display: flex; align-items: center; gap: 6px; font-size: 11px; }
+#myRules code { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font: 11px ui-monospace, Menlo, monospace; background: rgba(127,127,127,.15); border-radius: 5px; padding: 3px 6px; }
+#myRules button { flex: none; padding: 2px 7px; font-size: 11px; }
+a { color: var(--accent); }
+.fix.disabled { opacity: .5; }
+
+/* iPhone/iPad: the popup is a sheet, so use its full width and finger-sized controls. */
+@media (pointer: coarse) {
+    body { width: auto; min-width: 280px; }
+    #site { max-width: none; }
+    button, .toggle input { min-height: 32px; }
+}

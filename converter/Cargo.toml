@@ -1,0 +1,15 @@
+[package]
+name = "abcompile"
+version = "2.2.0"
+edition = "2021"
+description = "Compiles adblock filter lists into Safari content blockers + web-extension scriptlets/cosmetics, using brave/adblock-rust"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+adblock = { git = "https://github.com/brave/adblock-rust", rev = "4498a0bd2267f8106a6ec03963866d378863d42c", features = ["content-blocking", "css-validation"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+
+[profile.release]
+opt-level = 3

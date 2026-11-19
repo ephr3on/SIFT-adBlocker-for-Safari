@@ -1,0 +1,50 @@
+name: Release
+
+# Push a tag like v2.2.0 (or run by hand) to publish an unsigned Mac build with the latest lists.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Compile the filter lists
+        run: ./update-lists.sh --no-hint
+      - name: Test
+        run: scripts/test-all.sh --no-rebuild
+      - name: Build unsigned app
+        run: |
+          source scripts/config.sh
+          python3 scripts/generate-xcodeproj.py
+          xcodebuild -project "$PROJECT" -target "$APP_SLUG" -configuration Release \
+            SYMROOT="$PWD/build" CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="" build
+          ditto -c -k --keepParent "build/Release/$APP_SLUG.app" "$APP_SLUG-$VERSION-macOS-unsigned.zip"
+          echo "ASSET=$APP_SLUG-$VERSION-macOS-unsigned.zip" >> "$GITHUB_ENV"
+          echo "APP_SLUG=$APP_SLUG" >> "$GITHUB_ENV"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          [[ "$GITHUB_REF_TYPE" == "tag" ]] || TAG="build-$(date +%Y%m%d)"
+          cat > notes.md <<NOTES
+          Unsigned build with the filter lists of $(date +%Y-%m-%d). See CHANGELOG.md for what's new.
+
+          To use it: unzip, move the app to ~/Applications, then run
+          \`xattr -dr com.apple.quarantine ~/Applications/$APP_SLUG.app\`
+          (the app isn't notarized), open it, and in Safari tick Settings → Developer →
+          Allow unsigned extensions. Building it yourself with your Apple ID (see README) avoids both steps.
+          NOTES
+          gh release create "$TAG" "$ASSET" --title "$TAG" --notes-file notes.md \
+            || gh release upload "$TAG" "$ASSET" --clobber

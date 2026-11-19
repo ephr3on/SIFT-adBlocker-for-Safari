@@ -1,0 +1,57 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Weekly, after the filter lists usually change: catches list updates that break something.
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  converter:
+    name: Compiler (Rust)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: converter
+      - run: cargo fmt --check
+        working-directory: converter
+      - run: cargo clippy --release -- -D warnings
+        working-directory: converter
+      - run: cargo test --release
+        working-directory: converter
+
+  apps:
+    name: Lists, WebKit checks and apps (macOS)
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: converter
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download and compile the filter lists
+        run: ./update-lists.sh --no-hint
+      - name: Run all checks
+        run: scripts/test-all.sh --no-rebuild
+      - name: Upload stats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stats
+          path: App/stats.json
+          if-no-files-found: ignore

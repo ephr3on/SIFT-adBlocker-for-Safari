@@ -1,0 +1,73 @@
+{
+    "manifest_version": 3,
+    "name": "Sift – Advanced",
+    "short_name": "Sift Advanced",
+    "version": "2.2.0",
+    "description": "uBlock Origin scriptlets, advanced cosmetic filters and redirect/removeparam/csp network rules. Works together with the Sift content blockers.",
+    "icons": {
+        "48": "icons/icon-48.png",
+        "96": "icons/icon-96.png",
+        "128": "icons/icon-128.png",
+        "256": "icons/icon-256.png",
+        "512": "icons/icon-512.png"
+    },
+    "background": {
+        "scripts": [
+            "background.js"
+        ],
+        "persistent": false
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "icons/toolbar-16.png",
+            "19": "icons/toolbar-19.png",
+            "32": "icons/toolbar-32.png",
+            "38": "icons/toolbar-38.png"
+        }
+    },
+    "permissions": [
+        "scripting",
+        "storage",
+        "tabs",
+        "nativeMessaging",
+        "declarativeNetRequestWithHostAccess"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "declarative_net_request": {
+        "rule_resources": [
+            {
+                "id": "allow",
+                "enabled": true,
+                "path": "generated/dnr-allow.json"
+            },
+            {
+                "id": "redirect",
+                "enabled": true,
+                "path": "generated/dnr-redirect.json"
+            },
+            {
+                "id": "removeparam",
+                "enabled": true,
+                "path": "generated/dnr-removeparam.json"
+            },
+            {
+                "id": "csp",
+                "enabled": true,
+                "path": "generated/dnr-csp.json"
+            }
+        ]
+    },
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "generated/redirects/*"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ]
+}

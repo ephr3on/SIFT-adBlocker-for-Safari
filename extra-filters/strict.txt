@@ -1,0 +1,21 @@
+! Title: Strict extras (optional, off by default)
+! Blocking these can break things on some sites: content that waits for a consent manager,
+! A/B-tested pages, Facebook/Instagram/Pinterest logins and embeds, embedded YouTube stats.
+! Turn on in lists.conf if you prefer blocking them anyway.
+! Consent managers
+||cdn.cookielaw.org^$third-party
+||consent.trustarc.com^$third-party
+||cdn.privacy-mgmt.com^$third-party
+! A/B testing and feature flags
+||cdn.optimizely.com^$third-party
+||cdn.dynamicyield.com^$third-party
+||st.dynamicyield.com^$third-party
+||clientstream.launchdarkly.com^$third-party
+! Social SDKs and widgets
+||connect.facebook.net^$third-party
+||graph.facebook.com^$third-party
+||graph.instagram.com^$third-party
+||i.instagram.com^$third-party
+||widgets.pinterest.com^$third-party
+! YouTube playback statistics from embedded players
+||s.youtube.com^$third-party

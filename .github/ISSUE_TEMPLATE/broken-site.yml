@@ -1,0 +1,48 @@
+name: Broken site or missed ad
+description: A site breaks, or an ad or wall isn't removed
+labels: ["site"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! First pause Sift on the site (toolbar → *Blocking on this site*) and reload, to
+        confirm it's caused by Sift. Problems with a specific filter are often fixed fastest by
+        the list's maintainers (uBlock Origin's uAssets or EasyList).
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      placeholder: https://example.com/article
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happens?
+      options:
+        - The page is broken (blank, missing content, doesn't load, can't log in…)
+        - An ad is still shown
+        - An anti-adblock wall or pop-up appears
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What did you expect, and what happened instead? Screenshots help.
+  - type: dropdown
+    id: paused
+    attributes:
+      label: Does it work with Sift paused on the site?
+      options: ["Yes", "No", "Didn't try"]
+  - type: dropdown
+    id: ubo
+    attributes:
+      label: Does it work in uBlock Origin (Firefox or Chrome)?
+      options: ["Yes", "No", "Didn't try"]
+  - type: input
+    id: versions
+    attributes:
+      label: Device, OS and Safari version
+      placeholder: MacBook, macOS 27.2, Safari 27.2

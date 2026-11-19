@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A filter blocks too much or too little on many sites
+    url: https://github.com/uBlockOrigin/uAssets/issues
+    about: Most filter fixes belong in uBlock Origin's filter lists, which Sift uses.
